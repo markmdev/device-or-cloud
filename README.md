@@ -56,7 +56,7 @@ In the recorded check Apple's model, as written, stays within the default bar on
 
 ## The numbers
 
-At the default bar of 10 wrong answers in 100, Chrome's model can take 2 of the shop's 8 features as written (routing a support ticket, pulling fields from a receipt), and 2 more with one added line each (a review's mood, an address from an email). Two stay in the cloud (a product title, a delivery note). For two, neither model is good enough (an invoice total, a returns question). Apple's model takes none as written, and the ticket router with its randomness off. Of Firebase's 12 sample prompts, 3 can run on the device as written, and 3 more looked able to, but 25 to 55 inputs each were not enough to be sure. The second model has judged all 719 of the check's judged answers and agrees with the cloud model on 606.
+At the default bar of 10 wrong answers in 100, Chrome's model can take 2 of the shop's 8 features as written (routing a support ticket, pulling fields from a receipt), and 2 more look able to with one added line each (a review's mood, an address from an email), though 50 inputs were not enough to be sure for either. Two stay in the cloud (a product title, a delivery note). For two, neither model is good enough (an invoice total, a returns question). Apple's model takes none as written, and the ticket router with its randomness off. Of Firebase's 12 sample prompts, 1 can run on the device as written, and 5 more looked able to: for three, 25 to 55 inputs each were not enough to be sure, and the two judges disagree on two. The second model has judged all 719 of the check's judged answers and agrees with the cloud model on 606.
 
 The results page shows the whole record: every input, its right answer, all three answers from Chrome's model and the cloud model's, each marked right or wrong with the reason, the held-back inputs, and every answer under each one-line fix. `npm run results` prints the same counts from the same file, `src/check/recorded.json`: for each feature and each kind of input, how many runs Chrome's model got right and how many inputs the cloud model did.
 
@@ -76,7 +76,7 @@ Firebase AI Logic, on the iPhone:
 The rest of Firebase:
 
 - `src/firebase.ts:13`: App Check with reCAPTCHA Enterprise, which Firebase AI Logic requires on this project.
-- `src/shop/main.tsx:93`: Remote Config holds each feature's mode, and `onConfigUpdate` lets the shop follow a change without a reload. `ios/Larkfield/Shop.swift:59` reads the same template in the iPhone app.
+- `src/shop/main.tsx:113`: Remote Config holds each feature's mode, and `onConfigUpdate` lets the shop follow a change without a reload. `ios/Larkfield/Shop.swift:59` reads the same template in the iPhone app.
 - `src/labels.ts:17`: Cloud Firestore keeps people's marks on the judged answers.
 - `firebase.json`: Hosting, the Remote Config template and the Firestore rules, deployed with one command.
 
